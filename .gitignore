@@ -1,0 +1,18 @@
+# Secrets & local env
+backend/.env
+firmware/include/secrets.h
+firmware/.pio/
+firmware/build/
+*.bin
+*.elf
+*.map
+
+.env*
+!.env.example
+*.sqlite*
+*.sql
+*.pem
+*.key
+*.log
+/firmware/local/
+/deploy/

@@ -1,0 +1,7 @@
+# Keep credentials outside tracked source code
+include/secrets.h
+.pio/
+build/
+*.bin
+*.elf
+*.map

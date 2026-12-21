@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+    html {
+        font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-[#f4f6f1] text-[#12211a] antialiased selection:bg-emerald-200 selection:text-emerald-950 dark:bg-[#08100d] dark:text-[#e7f1ec] dark:selection:bg-emerald-900 dark:selection:text-emerald-100;
+    }
+}
+
+.sg-grid-bg {
+    background-image:
+        radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(20, 184, 166, 0.06), transparent 32%);
+}
+
+.dark .sg-grid-bg {
+    background-image:
+        radial-gradient(circle at 12% 10%, rgba(16, 185, 129, 0.12), transparent 38%),
+        radial-gradient(circle at 88% 8%, rgba(45, 212, 191, 0.07), transparent 34%);
+}
+
+.sg-card {
+    @apply rounded-2xl border border-[#dce4d9] bg-white/95 shadow-[0_1px_2px_rgba(16,38,28,0.04),0_8px_24px_-12px_rgba(16,38,28,0.08)] backdrop-blur-sm transition-colors dark:border-[#1c2e26] dark:bg-[#0f1b16]/95 dark:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.65)];
+}
+
+.sg-kpi-value {
+    font-variant-numeric: tabular-nums;
+}
+
+.sg-input {
+    @apply w-full rounded-xl border border-[#ced9ca] bg-white px-3 py-2 text-sm text-[#12211a] shadow-xs transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 focus:outline-none dark:border-[#253b31] dark:bg-[#0b1511] dark:text-[#e7f1ec] dark:focus:border-emerald-400;
+}
+
+.sg-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 dark:bg-emerald-600 dark:hover:bg-emerald-500;
+}
+
+.sg-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[#ced9ca] bg-white px-3.5 py-2 text-sm font-medium text-[#1c3127] transition hover:border-emerald-500/50 hover:bg-emerald-50/60 dark:border-[#243a30] dark:bg-[#13231c] dark:text-[#d6e7de] dark:hover:border-emerald-500/50 dark:hover:bg-[#172c23];
+}
+
+.sg-btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-rose-300 bg-rose-50 px-3.5 py-2 text-sm font-medium text-rose-700 transition hover:bg-rose-100 dark:border-rose-900/70 dark:bg-rose-950/50 dark:text-rose-300 dark:hover:bg-rose-900/60;
+}
